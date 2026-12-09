@@ -1,0 +1,15 @@
+{
+  "name": "浪潮之巅（深讲）· 16 章笔记",
+  "short_name": "浪潮之巅",
+  "description": "吴军《浪潮之巅》深讲笔记的静态阅读站，16 章 + 时间轴 + 按公司查。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf9f4",
+  "theme_color": "#10161f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

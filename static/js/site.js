@@ -101,7 +101,7 @@
       return;
     }
     results.innerHTML = hits.slice(0, 12).map(function (h, i) {
-      var ch = h.p.chapter ? "第 " + h.p.chapter + " 章" : "导读";
+      var ch = h.p.kicker || (h.p.chapter ? "第 " + h.p.chapter + " 章" : "导读");
       return '<a class="sr-item" href="' + h.p.url + '" data-i="' + i + '">' +
         '<div><span class="sr-ch">' + esc(ch) + '</span>' +
         '<span class="sr-title">' + esc(h.p.title) + '</span></div>' +

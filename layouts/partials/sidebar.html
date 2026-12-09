@@ -1,5 +1,9 @@
+{{ $tl := .Site.GetPage "timeline" }}
+{{ $tlURL := "" }}{{ with $tl }}{{ $tlURL = .RelPermalink }}{{ end }}
+{{ $co := .Site.GetPage "companies" }}
+{{ $coURL := "" }}{{ with $co }}{{ $coURL = .RelPermalink }}{{ end }}
 <aside class="sidebar" id="sidebar">
-  <a class="brand" href="{{ "/" | relURL }}">
+  <a class="brand" href="{{ .Site.Home.RelPermalink }}">
     <span class="brand-mark">浪</span>
     <span class="brand-text">
       <b>{{ .Site.Params.book }}</b>
@@ -10,8 +14,9 @@
   <nav class="nav">
     {{ $cur := . }}
     <p class="nav-label">导读</p>
-    <a class="nav-item{{ if .IsHome }} is-active{{ end }}" href="{{ "/" | relURL }}">阅读指南</a>
-    <a class="nav-item{{ if eq .RelPermalink "/timeline/" }} is-active{{ end }}" href="{{ "/timeline/" | relURL }}">时间轴</a>
+    <a class="nav-item{{ if .IsHome }} is-active{{ end }}" href="{{ .Site.Home.RelPermalink }}">阅读指南</a>
+    <a class="nav-item{{ if eq .RelPermalink $tlURL }} is-active{{ end }}" href="{{ $tlURL }}">时间轴</a>
+    <a class="nav-item{{ if eq .RelPermalink $coURL }} is-active{{ end }}" href="{{ $coURL }}">按公司查</a>
 
     <p class="nav-label">十六章</p>
     {{ range where .Site.RegularPages.ByWeight "Params.chapter" "!=" nil }}

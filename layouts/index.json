@@ -1,15 +1,14 @@
-{{- $pages := where .Site.RegularPages "Params.chapter" "!=" nil -}}
-{{- $guide := site.GetPage "/" -}}
-{{- $tl := site.GetPage "/timeline" -}}
 {{- $all := slice -}}
-{{- with $guide -}}{{- $all = $all | append . -}}{{- end -}}
-{{- range $pages -}}{{- $all = $all | append . -}}{{- end -}}
-{{- with $tl -}}{{- $all = $all | append . -}}{{- end -}}
+{{- with site.GetPage "/" -}}{{- $all = $all | append . -}}{{- end -}}
+{{- range .Site.RegularPages -}}{{- $all = $all | append . -}}{{- end -}}
 {{- $out := slice -}}
 {{- range $all -}}
+  {{- $kicker := cond (isset .Params "chapter") (printf "第 %v 章" .Params.chapter)
+        (cond .IsHome "导读" (cond (eq .Section "") "栏目" (.Params.kicker | default "栏目"))) -}}
   {{- $out = $out | append (dict
       "title" .Title
       "url" .RelPermalink
+      "kicker" $kicker
       "chapter" (printf "%v" (.Params.chapter | default ""))
       "hook" (.Params.hook | default "")
       "text" (.Plain | truncate 1200 "")) -}}
