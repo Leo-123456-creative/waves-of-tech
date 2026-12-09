@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="page">
+  <div class="page-head">
+    <p class="kicker">404 · 失联</p>
+    <h1>这一页不在浪潮里</h1>
+  </div>
+  <div class="page-body">
+    <p>你找的地址没有对应的章节。可能是链接里的编号写错了，也可能是这一章还没写。</p>
+    <p>从下面重新开始：</p>
+    <ul>
+      <li><a href="{{ "/" | relURL }}">回到《浪潮之巅（深讲）》导读</a></li>
+      <li><a href="{{ "timeline/" | relURL }}">看时间轴：16 章在六波浪潮里的位置</a></li>
+      <li><a href="{{ "ch01/" | relURL }}">从第 01 章「帝国分拆日」读起</a></li>
+    </ul>
+  </div>
+</section>
+{{ end }}
