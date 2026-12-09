@@ -1,0 +1,7 @@
+{{- $type := .Get "type" | default "note" -}}
+{{- $title := .Get "title" -}}
+{{- $icons := dict "abstract" "◆" "note" "✎" "tip" "✦" "warning" "⚠" "info" "i" "danger" "!" -}}
+<div class="callout callout-{{ $type }}">
+  {{ with $title }}<p class="callout-title"><span class="callout-ico">{{ index $icons $type | default "◆" }}</span>{{ . }}</p>{{ end }}
+  <div class="callout-body">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+</div>

@@ -1,0 +1,39 @@
+{{ define "main" }}
+<article class="page">
+  <header class="page-head">
+    {{ with .Params.chapter }}
+      <p class="kicker">第 {{ . }} 章<span class="dot">·</span>{{ with $.Params.wordcount }}{{ . }} 字{{ end }}</p>
+    {{ end }}
+    <h1>{{ .Title }}</h1>
+  </header>
+
+  <div class="page-body">
+    {{ .Content }}
+  </div>
+
+  {{ $ch := where .Site.RegularPages.ByWeight "Params.chapter" "!=" nil }}
+  {{ $prev := "" }}{{ $next := "" }}
+  {{ range $i, $p := $ch }}
+    {{ if eq $p.RelPermalink $.RelPermalink }}
+      {{ if gt $i 0 }}{{ $prev = index $ch (sub $i 1) }}{{ end }}
+      {{ if lt $i (sub (len $ch) 1) }}{{ $next = index $ch (add $i 1) }}{{ end }}
+    {{ end }}
+  {{ end }}
+
+  <nav class="pager">
+    {{ with $prev }}
+      <a class="pager-a prev" href="{{ .RelPermalink }}">
+        <span class="pager-k">← 上一章</span>
+        <span class="pager-t">{{ .Title }}</span>
+      </a>
+    {{ else }}<span></span>{{ end }}
+    {{ with $next }}
+      <a class="pager-a next" href="{{ .RelPermalink }}">
+        <span class="pager-k">下一章 →</span>
+        <span class="pager-t">{{ .Title }}</span>
+      </a>
+    {{ else }}<span></span>{{ end }}
+  </nav>
+</article>
+{{ partial "toc.html" . }}
+{{ end }}

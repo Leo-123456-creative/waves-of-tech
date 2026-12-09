@@ -1,0 +1,28 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="hero-kicker">吴军《浪潮之巅》· 深讲笔记</p>
+  <h1 class="hero-title">浪潮之巅</h1>
+  <p class="hero-sub">16 家公司的兴衰，16 次浪潮的起落。<br>按公司与主题重新切章，每章一个文件，附校注与时间轴。</p>
+  <div class="hero-meta">
+    <span>美宁 讲述</span><span class="dot">·</span><span>吴军 原著</span><span class="dot">·</span><span>16 章</span>
+  </div>
+</section>
+
+<div class="page-body home-body">
+  {{ .Content }}
+</div>
+
+<section class="grid-wrap">
+  <p class="sec-label">十六章 · 按序读</p>
+  <div class="grid">
+    {{ range where .Site.RegularPages.ByWeight "Params.chapter" "!=" nil }}
+      {{ $short := .Params.short | default .Title }}
+      <a class="card" href="{{ .RelPermalink }}">
+        <span class="card-num">{{ printf "%02d" (int .Params.chapter) }}</span>
+        <span class="card-title">{{ $short }}</span>
+        <span class="card-hook">{{ .Params.hook }}</span>
+      </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

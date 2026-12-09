@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body data-search="{{ "index.json" | relURL }}">
+  <div class="progress" id="progress"></div>
+
+  {{ partial "sidebar.html" . }}
+
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    {{ partial "topbar.html" . }}
+    {{ block "main" . }}{{ end }}
+    {{ partial "footer.html" . }}
+  </main>
+
+  {{ partial "search.html" . }}
+  <script src="{{ "js/site.js" | relURL }}" defer></script>
+</body>
+</html>

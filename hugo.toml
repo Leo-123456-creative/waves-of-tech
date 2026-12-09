@@ -1,0 +1,36 @@
+baseURL = "https://leo-123456-creative.github.io/waves-of-tech/"
+title = "浪潮之巅（深讲）"
+defaultContentLanguage = "zh"
+enableRobotsTXT = true
+capitalizeListTitles = false
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  book = "浪潮之巅（深讲）"
+  subtitle = "16 章笔记 · 美宁讲述 · 吴军原著"
+  description = "《浪潮之巅》深讲笔记：AT&T、IBM、苹果、英特尔、微软、思科、雅虎、惠普、摩托罗拉、Sun、网景……16 家公司的兴衰，按公司与主题重新切章，附校注与时间轴。"
+  author = "美宁（讲述）· 吴军（原著）"
+  repo = "https://github.com/Leo-123456-creative/waves-of-tech"
+
+[permalinks]
+  "/" = "/:slug/"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.goldmark.parser]
+  autoHeadingIDType = "github"
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+  ordered = false
+
+[outputs]
+  home = ["HTML", "JSON"]
+
+[outputFormats.JSON]
+  mediaType = "application/json"
+  baseName = "index"
+  isPlainText = true
+  rel = "alternate"

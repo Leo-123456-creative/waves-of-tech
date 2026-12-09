@@ -1,0 +1,17 @@
+{{- $pages := where .Site.RegularPages "Params.chapter" "!=" nil -}}
+{{- $guide := site.GetPage "/" -}}
+{{- $tl := site.GetPage "/timeline" -}}
+{{- $all := slice -}}
+{{- with $guide -}}{{- $all = $all | append . -}}{{- end -}}
+{{- range $pages -}}{{- $all = $all | append . -}}{{- end -}}
+{{- with $tl -}}{{- $all = $all | append . -}}{{- end -}}
+{{- $out := slice -}}
+{{- range $all -}}
+  {{- $out = $out | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "chapter" (printf "%v" (.Params.chapter | default ""))
+      "hook" (.Params.hook | default "")
+      "text" (.Plain | truncate 1200 "")) -}}
+{{- end -}}
+{{- $out | jsonify -}}

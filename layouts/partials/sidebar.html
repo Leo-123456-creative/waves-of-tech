@@ -1,0 +1,32 @@
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="{{ "/" | relURL }}">
+    <span class="brand-mark">浪</span>
+    <span class="brand-text">
+      <b>{{ .Site.Params.book }}</b>
+      <i>16 章笔记</i>
+    </span>
+  </a>
+
+  <nav class="nav">
+    {{ $cur := . }}
+    <p class="nav-label">导读</p>
+    <a class="nav-item{{ if .IsHome }} is-active{{ end }}" href="{{ "/" | relURL }}">阅读指南</a>
+    <a class="nav-item{{ if eq .RelPermalink "/timeline/" }} is-active{{ end }}" href="{{ "/timeline/" | relURL }}">时间轴</a>
+
+    <p class="nav-label">十六章</p>
+    {{ range where .Site.RegularPages.ByWeight "Params.chapter" "!=" nil }}
+      {{ $short := .Params.short | default .Title }}
+      <a class="nav-item{{ if eq $cur.RelPermalink .RelPermalink }} is-active{{ end }}" href="{{ .RelPermalink }}">
+        <span class="nav-num">{{ printf "%02d" (int .Params.chapter) }}</span>
+        <span class="nav-title">{{ $short }}</span>
+      </a>
+    {{ end }}
+  </nav>
+
+  <div class="side-foot">
+    <button class="theme-btn" id="themeBtn" aria-label="切换深浅色">
+      <span class="sun">☀</span><span class="moon">☾</span>
+    </button>
+    <a href="{{ .Site.Params.repo }}" class="side-link" target="_blank" rel="noopener">源码</a>
+  </div>
+</aside>
